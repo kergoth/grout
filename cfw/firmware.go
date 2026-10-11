@@ -95,6 +95,11 @@ type Firmware struct {
 	// organizeExtracted rearranges a multi-file game after it is unpacked, for
 	// firmwares that want a layout the archive does not already have.
 	organizeExtracted func(extractDir, romDir, baseName string) error
+
+	// scummvmLauncher, when set, finds what the frontend should launch for an
+	// extracted ScummVM game folder. ok is false when it cannot, and the folder
+	// is then left as the generic path handling found it.
+	scummvmLauncher func(gameDir, romDir string) (path string, ok bool, err error)
 	// keepsRomExtInSaves names saves after the whole rom file rather than
 	// stripping the extension as RetroArch does. Fallback only, when the
 	// convention cannot be read off saves already on the device (issue #245).
@@ -149,6 +154,14 @@ func (f *Firmware) RescanLibrary() error {
 		return nil
 	}
 	return f.rescanLibrary()
+}
+
+// ScummVMLauncher reports what to launch for an extracted ScummVM game folder.
+func (f *Firmware) ScummVMLauncher(gameDir, romDir string) (string, bool, error) {
+	if f == nil || f.scummvmLauncher == nil {
+		return "", false, nil
+	}
+	return f.scummvmLauncher(gameDir, romDir)
 }
 
 // DisplayQuirks describes handling a particular device needs. Rotation is in
@@ -425,6 +438,7 @@ var firmwares = map[CFW]*Firmware{
 		coverDirectory:        besideRoms(knulli.GetArtDirectory),
 		sidecarDirectories:    esSidecars(knulli.GetVideoDirectory, knulli.GetManualDirectory, knulli.GetBezelDirectory),
 		groutGamelist:         knulli.GetGroutGamelist,
+		scummvmLauncher:       knulli.ScummVMLauncher,
 		platforms:             knulli.Platforms,
 		saveDirectories:       knulli.SaveDirectories,
 		gamelist:              GamelistEmulationStation,
