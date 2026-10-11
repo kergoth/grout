@@ -155,12 +155,13 @@ jobs:
           GROUT_VERSION: ${{ needs.prepare.outputs.version }}
 
       - name: Package AMD64 platforms
-        run: task package:batocera-amd64 package:retrodeck
+        run: task package:batocera-amd64 package:retrodeck package:emudeck
 
       - name: Create distributions
         run: |
           cd dist/Batocera-amd64 && zip -r ../Grout-Batocera-amd64.zip Grout.sh Grout && cd ../..
           cd dist/RetroDECK && zip -r ../Grout-RetroDECK.zip Grout.sh Grout && cd ../..
+          cd dist/EmuDeck && zip -r ../Grout-EmuDeck.zip Grout.sh Grout && cd ../..
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -169,6 +170,7 @@ jobs:
           path: |
             dist/Grout-Batocera-amd64.zip
             dist/Grout-RetroDECK.zip
+            dist/Grout-EmuDeck.zip
 
   build-x86:
     needs: prepare
@@ -329,6 +331,7 @@ jobs:
             **/Grout-Anbernic.zip
             **/Grout-Leaf.zip
             **/Grout-RetroDECK.zip
+            **/Grout-EmuDeck.zip
             **/grout
           draft: false
           prerelease: ${{ inputs.beta }}
@@ -411,6 +414,7 @@ jobs:
             "Grout-Anbernic.zip"
             "Grout-Leaf.zip"
             "Grout-RetroDECK.zip"
+            "Grout-EmuDeck.zip"
           )
 
           # Build the assets JSON object
