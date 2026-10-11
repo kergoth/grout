@@ -323,9 +323,10 @@ func (spec artSpec) location(config settings.Config, game romm.Rom, platform rom
 		return ""
 	}
 
-	name := cfw.ArtFileName(activeCFW, spec.slot, romArtFileName(game), game.FsNameNoExt)
+	stem := cfw.MediaStem(activeCFW, platform.FSSlug, game.FsNameNoExt)
+	name := cfw.ArtFileName(activeCFW, spec.slot, romArtFileName(game), stem)
 	if spec.fixedExt != "" {
-		name = game.FsNameNoExt + spec.fixedExt
+		name = stem + spec.fixedExt
 	}
 	return filepath.Join(dir, name)
 }
