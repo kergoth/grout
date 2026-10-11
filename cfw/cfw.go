@@ -26,13 +26,14 @@ const (
 	Anbernic  CFW = "ANBERNIC"
 	Leaf      CFW = "LEAF"
 	RetroDECK CFW = "RETRODECK"
+	EmuDeck   CFW = "EMUDECK"
 )
 
 // All lists every supported firmware. Conformance tests range over it.
 var All = []CFW{
 	NextUI, MuOS, Knulli, Spruce, ROCKNIX, Trimui,
 	Allium, Onion, Koriki, ArkOS, Batocera, MinUI,
-	Anbernic, Leaf, RetroDECK,
+	Anbernic, Leaf, RetroDECK, EmuDeck,
 }
 
 // ErrUnsupported reports a firmware name grout does not recognise.
