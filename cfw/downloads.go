@@ -2,6 +2,7 @@ package cfw
 
 import (
 	"grout/files"
+	"os"
 	"path/filepath"
 )
 
@@ -36,6 +37,8 @@ func (l RomLayout) DownloadPath(romDir string) string {
 
 // IsDownloaded reports whether the rom is present under romDir. A multi-disc
 // game needs its playlist; a game with several versions needs any one of them.
+// A game unpacked into a folder of its own has no file under the server's
+// name any more, so a folder with something in it counts.
 func (l RomLayout) IsDownloaded(romDir string) bool {
 	return l.LocalPath(romDir) != ""
 }
@@ -46,6 +49,16 @@ func (l RomLayout) IsDownloaded(romDir string) bool {
 func (l RomLayout) LocalPath(romDir string) string {
 	if romDir == "" {
 		return ""
+	}
+
+	if entries, err := os.ReadDir(filepath.Join(romDir, l.BaseName)); err == nil && len(entries) > 0 {
+		return filepath.Join(romDir, l.BaseName)
+	}
+
+	// A ScummVM game on muOS keeps its data in a hidden folder and is
+	// launched from this stub beside it.
+	if stub := filepath.Join(romDir, l.BaseName+".scummvm"); files.FileExists(stub) {
+		return stub
 	}
 
 	if l.MultiDisc {
