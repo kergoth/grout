@@ -134,6 +134,10 @@ other = "Configuración"
 hash = "sha1-905f63092ff26517a7aa8083857b3c8af9707002"
 other = "Sync"
 
+[button_update]
+hash = "sha1-fb91e24fa52d8d2b32937bf04d843f730319a902"
+other = "Actualizar"
+
 [cache_building]
 hash = "sha1-5c797965ec584713643883f81dd4a7b4c965791e"
 other = "Construyendo caché..."
@@ -502,6 +506,10 @@ other = "Invalid or expired pairing code.\nPlease try again."
 hash = "sha1-5b400e2f88225e333d6be2b1213d6bea077340d3"
 other = "¡No se pudo resolver el nombre de host!\nPor favor verifique que el nombre de host es correcto."
 
+[login_error_network_unreachable]
+hash = "sha1-e2efd728e490f6befb9f2fbb0211b036c3b8d631"
+other = "¡Sin conexión de red!\nPor favor verifique que el Wi-Fi está encendido y conectado."
+
 [login_error_server]
 hash = "sha1-1cda2ac7b6ff3b6e80528d50678fa0fcd2059bb5"
 other = "¡Error del servidor RomM!\nPor favor revise los logs del servidor RomM."
@@ -565,6 +573,30 @@ other = "Validating connection..."
 [logout_confirm_message]
 hash = "sha1-fc8c20806e08254d4bddd38e5e7d60c1bd01e564"
 other = "¿Está seguro de que desea cerrar sesión?"
+
+[metadata_sync_complete]
+hash = "sha1-6c148ffd1822ca37bfbb20e33d4f767f9bb8725b"
+other = "Metadatos actualizados para %d juegos."
+
+[metadata_sync_failed]
+hash = "sha1-3c1fa0d1431155b239be96d6d9ce3216e831db2c"
+other = "No se pudieron actualizar los metadatos.\nPor favor revise los logs para más información."
+
+[metadata_sync_no_games]
+hash = "sha1-a98f22859243b5748319c4d655659ec3ba674554"
+other = "No se encontraron juegos descargados."
+
+[metadata_sync_partial]
+hash = "sha1-86613bc501deb33e256cbaf85a4aeac59e4740f4"
+other = "Metadatos actualizados para %d juegos, %d fallaron.\nPor favor revise los logs para más información."
+
+[metadata_sync_refresh_failed]
+hash = "sha1-14e4180f3a2a6ba6dda4d7aead917e2f8d81eb32"
+other = "No se pudieron obtener los metadatos más recientes de %d plataformas desde RomM.\nSe omitieron."
+
+[metadata_sync_updating]
+hash = "sha1-da99edac245a25c028a865dc561cc773caf0eb7c"
+other = "Actualizando metadatos..."
 
 [option_disabled]
 hash = "sha1-f4f4473df8cb59f0a369aebee3d1509adc0151c6"
@@ -750,6 +782,10 @@ other = "Marquee"
 hash = "sha1-211950c5de78491829453dcda8daaf60931aaadb"
 other = "MixImage"
 
+[settings_download_art_kind_miximage_v2]
+hash = "sha1-6eca4fb1c14b244dd4860ccd4c1b51346d4412a1"
+other = "MixImage v2"
+
 [settings_download_art_kind_none]
 hash = "sha1-6eef6648406c333a4035cd5e60d0bf2ecf2606d7"
 other = "None"
@@ -906,6 +942,10 @@ other = "Precargar Artwork"
 hash = "sha1-3d28f632e62c58dde573a3e907c712b9ad6cab24"
 other = "Download Missing Art"
 
+[settings_sync_metadata]
+hash = "sha1-c836f3c0c858f40bd314d48036955970f7db6a94"
+other = "Actualizar Metadatos"
+
 [settings_title]
 hash = "sha1-c7f73bb54d928922c3838bb789ee9fb8a5b1eb37"
 other = "Configuración"
@@ -933,6 +973,10 @@ other = "¡Acceso denegado!\nVerifique los permisos del servidor."
 [startup_error_invalid_hostname]
 hash = "sha1-81f43aeacb5093a191340a52b378c5bfa1229bf1"
 other = "¡No se pudo resolver el nombre de host!\nPor favor verifique la configuración del servidor."
+
+[startup_error_network_unreachable]
+hash = "sha1-e2efd728e490f6befb9f2fbb0211b036c3b8d631"
+other = "¡Sin conexión de red!\nPor favor verifique que el Wi-Fi está encendido y conectado."
 
 [startup_error_server]
 hash = "sha1-1cda2ac7b6ff3b6e80528d50678fa0fcd2059bb5"

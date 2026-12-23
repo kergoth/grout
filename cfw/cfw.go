@@ -24,6 +24,7 @@ const (
 	Batocera  CFW = "BATOCERA"
 	MinUI     CFW = "MINUI"
 	Anbernic  CFW = "ANBERNIC"
+	Leaf      CFW = "LEAF"
 	RetroDECK CFW = "RETRODECK"
 )
 
@@ -31,7 +32,7 @@ const (
 var All = []CFW{
 	NextUI, MuOS, Knulli, Spruce, ROCKNIX, Trimui,
 	Allium, Onion, Koriki, ArkOS, Batocera, MinUI,
-	Anbernic, RetroDECK,
+	Anbernic, Leaf, RetroDECK,
 }
 
 // ErrUnsupported reports a firmware name grout does not recognise.

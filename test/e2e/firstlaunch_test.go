@@ -8,7 +8,7 @@ import "testing"
 // each gets its own synthetic card and never touches the machine it runs on.
 var firmwares = []string{
 	"MUOS", "NEXTUI", "MINUI", "KNULLI", "SPRUCE", "ROCKNIX",
-	"TRIMUI", "ALLIUM", "ONION", "KORIKI", "ARKOS", "BATOCERA", "ANBERNIC",
+	"TRIMUI", "ALLIUM", "ONION", "KORIKI", "ARKOS", "BATOCERA", "ANBERNIC", "LEAF",
 	"RETRODECK",
 }
 
