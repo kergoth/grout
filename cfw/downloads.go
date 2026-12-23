@@ -55,6 +55,12 @@ func (l RomLayout) LocalPath(romDir string) string {
 		return filepath.Join(romDir, l.BaseName)
 	}
 
+	// A ScummVM game on muOS keeps its data in a hidden folder and is
+	// launched from this stub beside it.
+	if stub := filepath.Join(romDir, l.BaseName+".scummvm"); files.FileExists(stub) {
+		return stub
+	}
+
 	if l.MultiDisc {
 		if playlist := filepath.Join(romDir, l.BaseName+playlistExt); files.FileExists(playlist) {
 			return playlist
