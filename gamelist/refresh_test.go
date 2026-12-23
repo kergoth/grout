@@ -149,7 +149,7 @@ func TestRefreshRomGamesInGamelist_LeavesOtherEntriesAlone(t *testing.T) {
 	}
 
 	r := rom("Sonic the Hedgehog", "Sonic.gba")
-	written, err := RefreshRomGamesInGamelist([]RomGameEntry{entry(r, romDir)}, GameListFileName)
+	written, err := RefreshRomGamesInGamelist([]RomGameEntry{entry(r, romDir)}, GameListFileName, nil)
 	if err != nil {
 		t.Fatalf("refresh: %v", err)
 	}
@@ -226,7 +226,7 @@ func TestRefreshRomGamesInGamelist_CountsOnlyWrittenEntries(t *testing.T) {
 		platformEntry("Sonic", "gba", goodDir),
 		platformEntry("Tetris", "gb", badDir),
 		platformEntry("Zelda", "gb", badDir),
-	}, GameListFileName)
+	}, GameListFileName, nil)
 
 	if err == nil {
 		t.Error("expected an error for the unparseable gamelist")
@@ -259,7 +259,7 @@ func TestRefreshRomGamesInGamelist_ReportsBrokenPlatformOnce(t *testing.T) {
 		platformEntry("Tetris", "gb", badDir),
 		platformEntry("Zelda", "gb", badDir),
 		platformEntry("Kirby", "gb", badDir),
-	}, GameListFileName)
+	}, GameListFileName, nil)
 
 	var joined interface{ Unwrap() []error }
 	if !errors.As(err, &joined) {
@@ -280,7 +280,7 @@ func TestRefreshRomGamesInGamelist_SaveFailureDoesNotStopOthers(t *testing.T) {
 	written, err := RefreshRomGamesInGamelist([]RomGameEntry{
 		platformEntry("Tetris", "gb", missingDir),
 		platformEntry("Sonic", "gba", goodDir),
-	}, GameListFileName)
+	}, GameListFileName, nil)
 
 	if err == nil {
 		t.Error("expected an error for the unsavable gamelist")
@@ -323,7 +323,7 @@ func TestRefreshRomGamesInGamelist_PlatformsSharingADirectory(t *testing.T) {
 	written, err := RefreshRomGamesInGamelist([]RomGameEntry{
 		platformEntry("Mario", "nes", dir),
 		platformEntry("Zelda", "famicom", dir),
-	}, GameListFileName)
+	}, GameListFileName, nil)
 	if err != nil {
 		t.Fatalf("refresh: %v", err)
 	}
@@ -347,7 +347,7 @@ func TestAddRomGamesToGamelist_PlatformsSharingADirectory(t *testing.T) {
 	if err := AddRomGamesToGamelist([]RomGameEntry{
 		platformEntry("Mario", "nes", dir),
 		platformEntry("Zelda", "famicom", dir),
-	}, GameListFileName); err != nil {
+	}, GameListFileName, nil); err != nil {
 		t.Fatalf("add: %v", err)
 	}
 

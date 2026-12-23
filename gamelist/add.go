@@ -34,6 +34,17 @@ func (e RomGameEntry) FileName() string {
 	return filepath.Base(e.Game.Path)
 }
 
+// GamelistPathResolver returns where an entry's gamelist file lives.
+type GamelistPathResolver func(entry RomGameEntry, filename FileName) string
+
+type AddRomGamesToGamelistOptions struct {
+	PathResolver GamelistPathResolver
+}
+
+func defaultGamelistPath(entry RomGameEntry, filename FileName) string {
+	return filepath.Join(entry.RomDirectory, string(filename))
+}
+
 func (gl *GameList) AddRomGame(entry RomGameEntry) {
 	metadata := romMetadata(entry.Game)
 	// A fresh download has nothing better to show, so an unknown player count
@@ -178,8 +189,8 @@ func setScraperID(element *etree.Element, game library.Game) {
 }
 
 // AddRomGamesToGamelist adds or updates the entries of freshly downloaded games.
-func AddRomGamesToGamelist(entries []RomGameEntry, gamelistFilename FileName) error {
-	_, err := applyToGamelists(entries, gamelistFilename, func(gl *GameList, entries []RomGameEntry) {
+func AddRomGamesToGamelist(entries []RomGameEntry, gamelistFilename FileName, options *AddRomGamesToGamelistOptions) error {
+	_, err := applyToGamelists(entries, gamelistFilename, options, func(gl *GameList, entries []RomGameEntry) {
 		for _, entry := range entries {
 			gl.AddRomGame(entry)
 		}
@@ -190,8 +201,8 @@ func AddRomGamesToGamelist(entries []RomGameEntry, gamelistFilename FileName) er
 // RefreshRomGamesInGamelist brings the entries of games already on the device
 // in line with the server, keeping what the frontend recorded about them. See
 // RefreshRomGames. It returns how many entries were written.
-func RefreshRomGamesInGamelist(entries []RomGameEntry, gamelistFilename FileName) (int, error) {
-	return applyToGamelists(entries, gamelistFilename, (*GameList).RefreshRomGames)
+func RefreshRomGamesInGamelist(entries []RomGameEntry, gamelistFilename FileName, options *AddRomGamesToGamelistOptions) (int, error) {
+	return applyToGamelists(entries, gamelistFilename, options, (*GameList).RefreshRomGames)
 }
 
 // applyToGamelists groups the entries by the gamelist file they belong to, then
@@ -203,14 +214,19 @@ func RefreshRomGamesInGamelist(entries []RomGameEntry, gamelistFilename FileName
 //
 // A file that cannot be loaded or saved does not stop the others. It returns
 // how many entries landed in a saved file, with every failure joined.
-func applyToGamelists(entries []RomGameEntry, gamelistFilename FileName, apply func(*GameList, []RomGameEntry)) (int, error) {
+func applyToGamelists(entries []RomGameEntry, gamelistFilename FileName, options *AddRomGamesToGamelistOptions, apply func(*GameList, []RomGameEntry)) (int, error) {
 	logger := slog.Default()
+
+	resolver := defaultGamelistPath
+	if options != nil && options.PathResolver != nil {
+		resolver = options.PathResolver
+	}
 
 	// Files in the order they are first met, so runs are reproducible.
 	var paths []string
 	byPath := make(map[string][]RomGameEntry)
 	for _, game := range entries {
-		gamelistPath := filepath.Join(game.RomDirectory, string(gamelistFilename))
+		gamelistPath := resolver(game, gamelistFilename)
 		if _, seen := byPath[gamelistPath]; !seen {
 			paths = append(paths, gamelistPath)
 		}
